@@ -11,6 +11,7 @@ function XChange(x_change) {
 function RChange(r_change) {
 	r = r_change;
 	document.getElementById("r").innerHTML = r;
+	DrawDefault();
 }
 
 function Check() {
@@ -40,6 +41,23 @@ function DrawDefault() {
     ctx.lineTo(400, 200);
 
     ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(200, 200, r * 30, 0.5 * Math.PI, Math.PI);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+
+
+    ctx.rect(-r * 30/2 + 200, -r * 30 + 200, r * 30/2, r * 30);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(200 + r * 30, 200);
+    ctx.lineTo(200, 200 + r * 30 / 2);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+
 }
 
 function InsertResultRow(n, x, y, r, result) {

@@ -1,4 +1,4 @@
-package Model;
+package Controller;
 
 import Model.DataContainers.Point;
 import jakarta.servlet.RequestDispatcher;
@@ -12,6 +12,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import static Model.HitHandler.inArea;
+import static Model.Validator.isValid;
 
 @WebServlet("/checkArea")
 public class AreaCheckServlet extends HttpServlet {
@@ -59,30 +62,5 @@ public class AreaCheckServlet extends HttpServlet {
             RequestDispatcher requestDispatcher = servletContext.getRequestDispatcher("/view/result.jsp");
             requestDispatcher.forward(request, response);
         }
-    }
-
-    private boolean isValid(String x, String y, String r) {
-        try {
-            double numX = Double.parseDouble(x);
-            double numY = Double.parseDouble(y);
-            double numR = Double.parseDouble(r);
-
-            return numR > 0;
-        } catch (NullPointerException | NumberFormatException e) {
-            return false;
-        }
-    }
-
-    private boolean inArea(double x, double y, double r) {
-        if (x >= 0 && y >= 0) {
-            return false;
-        } else if (x >= 0 && y < 0) {
-            return y >= x / 2 - r / 2;
-        } else if (x < 0 && y >= 0) {
-            return (-x <= r / 2) && (y <= r);
-        } else if (x < 0 && y < 0) {
-            return (x * x + y * y <= r * r);
-        }
-        return false;
     }
 }
