@@ -6,6 +6,7 @@
   		<meta charset="utf-8">
   		<title>Главная страница</title>
   		<script src="view/scripts/script.js"></script>
+  		<script>!isNaN(parseInt(yInputValue))</script>
   		<link rel="stylesheet" href="view/styles/style.css">
  	</head>
  	<body>

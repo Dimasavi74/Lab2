@@ -40,6 +40,11 @@ public class ControllerServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException, ServletException {
         ServletContext servletContext = getServletContext();
+        String r = request.getParameter("r");
+        if (r == null) {
+            r = "5";
+        }
+        request.setAttribute("r", 5);
         RequestDispatcher requestDispatcher = servletContext.getRequestDispatcher("/view/index.jsp");
         requestDispatcher.forward(request, response);
     }

@@ -1,6 +1,5 @@
 var x = -4;
 var yDef = 0; // Default
-var r = 5;
 var n = 0;
 
 function XChange(x_change) {
@@ -11,7 +10,9 @@ function XChange(x_change) {
 function RChange(r_change) {
 	r = r_change;
 	document.getElementById("r").innerHTML = r;
-	DrawDefault();
+	Reload();
+	r = r_change;
+    document.getElementById("r").innerHTML = r;
 }
 
 function Check() {
@@ -77,6 +78,19 @@ function InsertResultRow(n, x, y, r, result) {
 	} else {
 		cellResult.textContent = 'Мимо';
 	}
+}
+
+async function Reload() {
+    const url = `/Lab2/processReq?r=${r}`;
+    const response = await fetch(url, {method: `GET`}).then(response => response.text())
+                     .then(html => {
+                         document.open();
+                         document.write(html);
+                         document.close();
+                     })
+                     .catch(error => {
+                         console.error('Error:', error);
+                     });;
 }
 
 async function SendToServer(x, y, r) {
