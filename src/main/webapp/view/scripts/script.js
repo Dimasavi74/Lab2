@@ -83,13 +83,13 @@ window.onload = async function() {``
 
 	const element = document.getElementById('myCanvas');
     const rect = element.getBoundingClientRect();
-    const xCanvas = rect.left;
-    const yCanvas = rect.top;
+    const xCanvas = rect.left + window.scrollX;
+    const yCanvas = rect.top + window.scrollY;
 
-	document.addEventListener('mousedown',
+	document.addEventListener('click',
                     function (event) {
-                        const mouseCanvasX = event.clientX - xCanvas - 200
-                        const mouseCanvasY = event.clientY - yCanvas - 200
+                        const mouseCanvasX = event.clientX + window.scrollX - xCanvas - (rect.width / 2)
+                        const mouseCanvasY = event.clientY + window.scrollY - yCanvas - (rect.height / 2)
                         if (mouseCanvasX < 200 && mouseCanvasX > -200 && mouseCanvasY < 200 && mouseCanvasY > -200) {
                             SendToServer(mouseCanvasX / 30, -mouseCanvasY / 30, r);
                         }

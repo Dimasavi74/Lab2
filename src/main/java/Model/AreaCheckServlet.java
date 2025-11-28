@@ -61,26 +61,6 @@ public class AreaCheckServlet extends HttpServlet {
         }
     }
 
-//    private void sendResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
-//        ObjectMapper mapper = new ObjectMapper();
-//        mapper.findAndRegisterModules();
-//        Response resp = formResponseObject(request);
-//        response.setContentType("application/json");
-//        PrintWriter out = response.getWriter();
-//        try (StringWriter writer = new StringWriter()){
-//            mapper.writeValue(writer, resp);
-//            String result = writer.toString();
-//            out.println(result);
-//        } catch (IOException ignore) {}
-//    }
-//
-//    private Response formResponseObject(HttpServletRequest request) {
-//        Response response = new Response();
-//        response.valid = (boolean) request.getAttribute("valid");
-//        response.inArea = (boolean) request.getAttribute("inArea");
-//        return response;
-//    }
-
     private boolean isValid(String x, String y, String r) {
         try {
             double numX = Double.parseDouble(x);
