@@ -8,11 +8,7 @@ function XChange(x_change) {
 }
 
 function RChange(r_change) {
-	r = r_change;
-	document.getElementById("r").innerHTML = r;
-	Reload();
-	r = r_change;
-    document.getElementById("r").innerHTML = r;
+	Reload(r_change);
 }
 
 function Check() {
@@ -27,39 +23,6 @@ function Check() {
 	return -1;
 }
 
-function DrawDefault() {
-    const canvas = document.getElementById("myCanvas");
-    const ctx = canvas.getContext("2d");
-
-    ctx.beginPath();
-    ctx.moveTo(200, 0);
-    ctx.lineTo(200, 400);
-
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0, 200);
-    ctx.lineTo(400, 200);
-
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(200, 200, r * 30, 0.5 * Math.PI, Math.PI);
-    ctx.strokeStyle = "blue";
-    ctx.stroke();
-
-
-    ctx.rect(-r * 30/2 + 200, -r * 30 + 200, r * 30/2, r * 30);
-    ctx.strokeStyle = "blue";
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(200 + r * 30, 200);
-    ctx.lineTo(200, 200 + r * 30 / 2);
-    ctx.strokeStyle = "blue";
-    ctx.stroke();
-
-}
 
 function InsertResultRow(n, x, y, r, result) {
 	const table = document.getElementById('resultTable');
@@ -80,17 +43,17 @@ function InsertResultRow(n, x, y, r, result) {
 	}
 }
 
-async function Reload() {
+async function Reload(r) {
     const url = `/Lab2/processReq?r=${r}`;
-    const response = await fetch(url, {method: `GET`}).then(response => response.text())
-                     .then(html => {
-                         document.open();
-                         document.write(html);
-                         document.close();
-                     })
-                     .catch(error => {
-                         console.error('Error:', error);
-                     });;
+        const response = await fetch(url, {method: "GET"}).then(response => response.text())
+                         .then(html => {
+                             document.open();
+                             document.write(html);
+                             document.close();
+                         })
+                         .catch(error => {
+                             console.error('Error:', error);
+                         });;
 }
 
 async function SendToServer(x, y, r) {
@@ -106,12 +69,9 @@ async function SendToServer(x, y, r) {
                      });;
 }
 
-window.onload = async function() {``
+window.onload = async function() {
 	document.getElementById("x").innerHTML = x;
 	document.getElementById("yInput").setAttribute("placeholder", yDef);
-	document.getElementById("r").innerHTML = r;
-
-	DrawDefault();
 
 	const element = document.getElementById('myCanvas');
     const rect = element.getBoundingClientRect();

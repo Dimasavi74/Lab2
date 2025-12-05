@@ -30,15 +30,14 @@ public class AreaCheckServlet extends HttpServlet {
         String y = request.getParameter("y");
         String r = request.getParameter("r");
 
-        request.setAttribute("x", x);
-        request.setAttribute("y", y);
-        request.setAttribute("r", r);
+        servletContext.setAttribute("x", x);
+        servletContext.setAttribute("y", y);
+        servletContext.setAttribute("r", r);
 
         if (!isValid(x, y, r)) {
             request.setAttribute("result", "Данные вне диапазона!");
             RequestDispatcher requestDispatcher = servletContext.getRequestDispatcher("/view/result.jsp");
             requestDispatcher.forward(request, response);
-            return;
         } else {
             double numX = Double.parseDouble(x);
             double numY = Double.parseDouble(y);

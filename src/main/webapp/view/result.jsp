@@ -26,7 +26,7 @@
         		</table>
         	</tr>
             <tr>
-                <a href="<c:url value='/processReq'/>">Вернуться на главную</a>
+                <a href="<c:url value='/processReq?r=${r}'/>">Вернуться на главную</a>
             </tr>
  	</body>
-</html>/
+</html>

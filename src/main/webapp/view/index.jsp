@@ -5,8 +5,8 @@
 	<head>
   		<meta charset="utf-8">
   		<title>Главная страница</title>
+  		<script>var r = ${r}</script>
   		<script src="view/scripts/script.js"></script>
-  		<script>!isNaN(parseInt(yInputValue))</script>
   		<link rel="stylesheet" href="view/styles/style.css">
  	</head>
  	<body>
@@ -34,17 +34,51 @@
 							<th>Результат</th>
 						</tr>
 						<c:forEach items="${points}" var="point">
-                        <tr>
-                           <td>${point.getStrInd()}</td>
-                           <td>${point.getStrX()}</td>
-                           <td>${point.getStrY()}</td>
-                           <td>${point.getStrR()}</td>
-                           <td>${point.getStrRes()}</td>
-                        </tr>
+                            <tr>
+                                <td>${point.getStrInd()}</td>
+                                <td>${point.getStrX()}</td>
+                                <td>${point.getStrY()}</td>
+                                <td>${point.getStrR()}</td>
+                                <td>${point.getStrRes()}</td>
+                            </tr>
                         </c:forEach>
                         <script>
-                            const canvas = document.getElementById("myCanvas");
-                            const ctx = canvas.getContext("2d");
+                            var canvas = document.getElementById("myCanvas");
+                            var ctx = canvas.getContext("2d");
+
+                            ctx.beginPath();
+                            ctx.arc(200, 200, ${r} * 30, 0.5 * Math.PI, Math.PI);
+                            ctx.lineTo(200, 200);
+                            ctx.fillStyle = "blue";
+                            ctx.fill();
+
+
+                            ctx.rect(-r * 30/2 + 200, -${r} * 30 + 200, ${r} * 30/2, ${r} * 30);
+                            ctx.fillStyle = "blue";
+                            ctx.fill();
+
+                            ctx.beginPath();
+                            ctx.moveTo(200 + ${r} * 30, 200);
+                            ctx.lineTo(200, 200 + ${r} * 30 / 2);
+                            ctx.lineTo(200, 200);
+                            ctx.fillStyle = "blue";
+                            ctx.fill();
+
+                            ctx.beginPath();
+                            ctx.moveTo(200, 0);
+                            ctx.lineTo(200, 400);
+
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.moveTo(0, 200);
+                            ctx.lineTo(400, 200);
+
+                            ctx.stroke();
+                        </script>
+                        <script>
+                            var canvas = document.getElementById("myCanvas");
+                            var ctx = canvas.getContext("2d");
                             <c:forEach items="${points}" var="point">
                                 ctx.beginPath();
                                 ctx.arc(${point.getDoubleX()} * 30 + 200, -(${point.getDoubleY()}) * 30 + 200, 3, 0, 2 * Math.PI);
@@ -87,13 +121,14 @@
 							<tr>
 								<th>R:</th>
 								<td>
-									<input type="radio" class="btn" name="rChangeButton" onclick="RChange(1)" value="1">1<br>
-									<input type="radio" class="btn" name="rChangeButton" onclick="RChange(2)" value="2">2<br>
-									<input type="radio" class="btn" name="rChangeButton" onclick="RChange(3)" value="3">3<br>
-									<input type="radio" class="btn" name="rChangeButton" onclick="RChange(4)" value="4">4<br>
-									<input type="radio" class="btn" name="rChangeButton" onclick="RChange(5)" value="5" checked>5<br>
+									<input id="rBtn1" type="radio" class="btn" name="rChangeButton" onclick="RChange(1)" value="1">1<br>
+									<input id="rBtn2" type="radio" class="btn" name="rChangeButton" onclick="RChange(2)" value="2">2<br>
+									<input id="rBtn3" type="radio" class="btn" name="rChangeButton" onclick="RChange(3)" value="3">3<br>
+									<input id="rBtn4" type="radio" class="btn" name="rChangeButton" onclick="RChange(4)" value="4">4<br>
+									<input id="rBtn5" type="radio" class="btn" name="rChangeButton" onclick="RChange(5)" value="5">5<br>
+									<script>document.getElementById("rBtn" + ${r}).checked = true</script>
 								</td>
-								<td style="text-align: center;" width="10%"><output name="rOut"><div id="r"></output></td>
+								<td style="text-align: center;" width="10%"><output name="rOut"><div style="color: white">${r}</div></output></td>
 							</tr>
 						</table>
 						<br>

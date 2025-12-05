@@ -27,6 +27,11 @@ public class ControllerServlet extends HttpServlet {
         String y = request.getParameter("y");
         String r = request.getParameter("r");
 
+        if (r == null) {
+            r = "5";
+        }
+        request.setAttribute("r", r);
+
         if (x != null && y != null && r != null) {
             path = "/checkArea";
         } else {
@@ -40,11 +45,13 @@ public class ControllerServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException, ServletException {
         ServletContext servletContext = getServletContext();
+
         String r = request.getParameter("r");
         if (r == null) {
             r = "5";
         }
-        request.setAttribute("r", 5);
+        request.setAttribute("r", r);
+
         RequestDispatcher requestDispatcher = servletContext.getRequestDispatcher("/view/index.jsp");
         requestDispatcher.forward(request, response);
     }
